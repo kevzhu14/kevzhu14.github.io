@@ -21,6 +21,9 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#1f4e79">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
@@ -96,7 +99,7 @@
         <h2 class="section__title" id="about-title">About</h2>
       </div>
 
-      <div class="about__grid">
+      <div class="about">
         <div class="reveal">
           <p class="prose lede">I am a Chemical Engineering MASc student at the University of
           Toronto and a graduate researcher in Prof. Benjamin Sanchez-Lengeling&rsquo;s
@@ -134,29 +137,31 @@
 
         </div>
 
-        <div class="about__aside reveal">
-          <div>
-            <h3 class="subhead">Education</h3>
-            <ul class="edu">
-              <li>
+        <div class="edu-block reveal">
+          <h3 class="about__subtitle">Education</h3>
+          <ul class="edu">
+            <li>
+              <span class="edu__when">2025 &ndash; Summer 2027 <br>(expected)</span>
+              <div>
                 <span class="edu__degree">MASc, Chemical Engineering (Machine Learning)</span>
                 <span class="edu__where"><span class="org"><img class="org-mark org-mark--shield" src="assets/img/logos/uoft-shield.png" alt="" width="20" height="20" decoding="async">University of Toronto</span></span>
-                <span class="edu__when">2025 &ndash; Summer 2027 (expected)</span>
                 <p class="edu__note">Thesis: deep probabilistic &amp; generative models for
                 uncertainty-aware experimental research guidance. NSERC CREATE Trainee, Acceleration
                 Consortium (AI &amp; automation for materials discovery). Coursework: AI for Applied Chemistry &amp; Chemical Engineering
                 (A+); Chemical Data Science &amp; Engineering (A+); Fundamentals of Chemical
                 Engineering (A&minus;).</p>
-              </li>
-              <li>
+              </div>
+            </li>
+            <li>
+              <span class="edu__when">2021 &ndash; 2025</span>
+              <div>
                 <span class="edu__degree">HBSc, Pharmaceutical Chemistry</span>
                 <span class="edu__where"><span class="org"><img class="org-mark org-mark--shield" src="assets/img/logos/uoft-shield.png" alt="" width="20" height="20" decoding="async">University of Toronto</span> &middot; Focus in Practical Chemical Analysis</span>
-                <span class="edu__when">2021 &ndash; 2025</span>
                 <p class="edu__note">Dean&rsquo;s List, all years. Two research theses, both graded
                 A.</p>
-              </li>
-            </ul>
-          </div>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -660,6 +665,38 @@
                    alt="A large group of runners wearing race bibs on a snowy University of Toronto campus before a U of T Run Club charity race">
             </a>
             <figcaption>A U&nbsp;of&nbsp;T Run Club charity race I helped organize, funded by a grant I won. It raised $500+ for <a href="https://www.uofaeia.ca/2025" rel="noopener" target="_blank">Engineers in Action&rsquo;s pedestrian footbridge in Bolivia</a>.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery__row reveal">
+          <figure class="gallery__item" style="--r: 1.5015">
+            <a class="gallery__link" href="assets/img/gallery/toronto-half-start-1600.jpg">
+              <img src="assets/img/gallery/toronto-half-start-800.jpg"
+                   srcset="assets/img/gallery/toronto-half-start-800.jpg 800w, assets/img/gallery/toronto-half-start-1600.jpg 1600w"
+                   sizes="(max-width: 40rem) 100vw, 34rem"
+                   width="1600" height="1066" loading="lazy" decoding="async"
+                   alt="Kevin Zhu in a red singlet among the runners lined up at the start of the 2026 Toronto Half Marathon, with North York towers behind">
+            </a>
+            <figcaption>On the start line of the 2026 Toronto Half Marathon.</figcaption>
+          </figure>
+          <figure class="gallery__item" style="--r: 0.6665">
+            <a class="gallery__link" href="assets/img/gallery/toronto-half-running-1600.jpg">
+              <img src="assets/img/gallery/toronto-half-running-800.jpg"
+                   srcset="assets/img/gallery/toronto-half-running-800.jpg 800w, assets/img/gallery/toronto-half-running-1600.jpg 1600w"
+                   sizes="(max-width: 40rem) 100vw, 34rem"
+                   width="1600" height="2401" loading="lazy" decoding="async"
+                   alt="Kevin Zhu grimacing mid-stride past Strachan Avenue during the 2026 Toronto Half Marathon">
+            </a>
+            <figcaption>Digging deep on the course.</figcaption>
+          </figure>
+          <figure class="gallery__item" style="--r: 0.6665">
+            <a class="gallery__link" href="assets/img/gallery/toronto-half-medal-1600.jpg">
+              <img src="assets/img/gallery/toronto-half-medal-800.jpg"
+                   srcset="assets/img/gallery/toronto-half-medal-800.jpg 800w, assets/img/gallery/toronto-half-medal-1600.jpg 1600w"
+                   sizes="(max-width: 40rem) 100vw, 34rem"
+                   width="1600" height="2401" loading="lazy" decoding="async"
+                   alt="Kevin Zhu smiling and holding up his 2026 Toronto Marathon finisher medal">
+            </a>
+            <figcaption>Medal in hand at the finish.</figcaption>
           </figure>
         </div>
         <div class="gallery__row reveal">

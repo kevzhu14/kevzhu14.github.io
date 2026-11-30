@@ -8,9 +8,9 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  /* AMSF's font stack, verbatim: San Francisco on Apple devices,
-     Helvetica Neue where installed, Arial otherwise */
-  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  /* Roboto from Google Fonts (loaded in <head>), light 300 for body text,
+     as in the al-folio academic template; system fonts while it loads */
+  --sans: "Roboto", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   --bg: #ffffff;
   --bg-elev: #ffffff;
@@ -25,20 +25,20 @@
   --accent-line: rgba(31, 78, 121, .25);
   --shadow: 0 1px 2px rgba(20, 25, 30, .04), 0 6px 24px rgba(20, 25, 30, .05);
 
-  --measure: 44rem;
-  --gutter: clamp(1.25rem, 5vw, 3rem);
-  --header-h: 4rem;
+  /* One narrow column (~930px, as in al-folio); prose runs its full width */
+  --content: 58rem;
+  --measure: 100%;
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+  --header-h: 3.5rem;
 
-  /* Curtana-style scale: large, window-aware body text (Curtana uses 1.6vw),
-     clamped so it stays readable on phones and doesn't balloon on wide screens */
-  --step--1: clamp(.82rem, .76rem + .2vw, .95rem);
-  --step-0: clamp(1.0625rem, .725rem + .72vw, 1.4rem);
-  --step-1: clamp(1.15rem, .95rem + .6vw, 1.45rem);
-  --step-2: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem);
-  --step-3: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+  /* Bootstrap-sized type: 16px body, 2rem section headings */
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 2rem;
+  --step-3: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
 
-  /* Curtana's heading tracking */
-  --tight: -.04em;
+  --tight: 0;
 
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -81,33 +81,38 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: var(--step-0);
-  line-height: 1.65;
-  font-feature-settings: "halt", "cv01", "cv02", "cv03";   /* as in AMSF */
+  font-weight: 300;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--sans);
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: 300;
+  line-height: 1.2;
   letter-spacing: var(--tight);
   margin: 0;
 }
 
-p { margin: 0 0 1.1em; }
+/* Light body text makes the browser's "bolder" only 400; lift it a step */
+strong, b { font-weight: 500; }
+
+p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
+/* Links: plain coloured text, underlined on hover */
 a {
   color: var(--accent-text);
-  text-decoration-color: var(--accent-line);
+  text-decoration: none;
   text-underline-offset: .18em;
-  transition: color .15s var(--ease), text-decoration-color .15s var(--ease);
+  transition: color .15s var(--ease);
 }
 
-a:hover { text-decoration-color: currentColor; }
+/* Zero specificity, so nav links, chips and buttons keep their own rules */
+:where(a:hover) { text-decoration: underline; }
 
-.prose a, .entry__body a, .pubs__doi a { font-weight: 700; }
+.prose a, .entry__body a, .pubs__doi a { font-weight: 400; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -152,19 +157,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .25s var(--ease), background .25s var(--ease);
-}
-
-.site-header.is-stuck {
-  border-bottom-color: var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .site-header__inner {
-  max-width: 68rem;
+  max-width: calc(var(--content) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
   min-height: var(--header-h);
@@ -176,8 +176,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .brand {
   font-family: var(--sans);
   font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -.03em;
+  font-weight: 400;
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
@@ -204,25 +203,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .nav a {
   display: block;
-  padding: .5rem .7rem;
-  border-radius: 6px;
-  font-size: calc(var(--step-0) * .9);
-  letter-spacing: -.01em;
-  font-weight: 700;
-  color: var(--muted);
+  padding: .5rem .6rem;
+  font-size: var(--step-0);
+  font-weight: 300;
+  color: var(--text);
   text-decoration: none;
   white-space: nowrap;
-  transition: color .15s var(--ease), background .15s var(--ease);
+  transition: color .15s var(--ease);
 }
 
-.nav a:hover {
-  color: var(--text);
-  background: var(--accent-soft);
-}
+.nav a:hover { color: var(--accent-text); }
 
 .nav a[aria-current="true"] {
   color: var(--accent-text);
-  background: var(--accent-soft);
+  font-weight: 500;
 }
 
 /* Reading-progress hairline */
@@ -243,14 +237,14 @@ ul { margin: 0; padding: 0; list-style: none; }
    -------------------------------------------------------------------------- */
 
 .wrap {
-  max-width: 68rem;
+  max-width: calc(var(--content) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
+/* No rules between sections: plain headings carry the structure */
 .section {
-  padding: clamp(3.5rem, 8vw, 6rem) 0;
-  border-top: 1px solid var(--rule);
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0;
   scroll-margin-top: var(--header-h);
 }
 
@@ -258,7 +252,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: flex;
   align-items: baseline;
   gap: 1rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .section__title {
@@ -272,8 +266,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero {
   /* Longhands only: .hero shares an element with .wrap, and a padding
      shorthand here would wipe out the horizontal gutter. */
-  padding-top: clamp(3rem, 9vw, 6.5rem);
-  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
   scroll-margin-top: var(--header-h);
 }
 
@@ -332,6 +326,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .hero__name {
   font-size: var(--step-3);
+  font-weight: 700;
   line-height: 1.05;
   margin-bottom: .5rem;
 }
@@ -339,20 +334,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero__tagline {
   font-family: var(--sans);
   font-size: var(--step-1);
-  font-weight: 400;
-  letter-spacing: -.01em;
+  font-weight: 300;
   color: var(--muted);
-  max-width: 34ch;
-  margin-bottom: 1.1rem;
+  max-width: 40ch;
+  margin-bottom: 1rem;
 }
 
 .hero__affil {
   font-size: var(--step--1);
   color: var(--muted);
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.25rem;
 }
 
-.hero__affil strong { color: var(--text); font-weight: 600; }
+.hero__affil strong { color: var(--text); font-weight: 500; }
 
 .links {
   display: flex;
@@ -425,36 +419,40 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lede {
   font-family: var(--sans);
   font-size: var(--step-1);
-  line-height: 1.5;
-  letter-spacing: -.01em;
+  line-height: 1.55;
 }
 
-.about__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
-}
-
-/* Curtana sub-heading: small, regular weight, half opacity */
-.subhead {
-  font-family: var(--sans);
-  font-size: .8em;
-  font-weight: 400;
-  letter-spacing: 0;
+/* Sub-headings inside a section (Education, Selected projects) */
+.subhead,
+.about__subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
   color: var(--text);
-  opacity: .5;
-  margin: 0 0 1rem;
+  margin: 0 0 .75rem;
 }
 
-.about__aside > * + * { margin-top: 2.25rem; }
+/* Education: full-width date | degree rows, like al-folio's news table */
+.edu-block { margin-top: 2.5rem; }
 
-/* Education */
-.edu li + li { margin-top: 1.25rem; }
+.edu > li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  padding: .9rem 0;
+  border-top: 1px solid var(--rule);
+}
 
-.edu__degree { font-weight: 600; display: block; }
+.edu__when {
+  font-size: var(--step--1);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  padding-top: .1rem;
+}
 
-.edu__where, .edu__when {
+.edu__degree { font-weight: 500; display: block; }
+
+.edu__where {
   display: block;
   font-size: var(--step--1);
   color: var(--muted);
@@ -462,8 +460,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .edu__note {
   font-size: var(--step--1);
-  color: var(--faint);
-  margin-top: .3rem;
+  color: var(--muted);
+  margin-top: .35rem;
 }
 
 /* Photo sitting with the paragraph it illustrates, at prose width */
@@ -572,8 +570,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .entry__role {
   font-family: var(--sans);
   font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -.02em;
+  font-weight: 500;
   grid-column: 1;
 }
 
@@ -756,8 +753,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pubs__title {
   font-family: var(--sans);
   font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -.02em;
+  font-weight: 500;
   margin-bottom: .3rem;
 }
 
@@ -799,7 +795,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: .7rem;
   letter-spacing: .07em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent-text);
   background: var(--accent-soft);
   border-radius: 4px;
@@ -852,8 +848,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .awards__title {
   font-family: var(--sans);
   font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -.02em;
+  font-weight: 500;
 }
 
 .awards__amount {
@@ -878,7 +873,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .gallery__intro {
   max-width: var(--measure);
-  margin: -1.25rem 0 2.25rem;
+  margin: 0 0 1.75rem;
   color: var(--muted);
 }
 
@@ -1064,13 +1059,14 @@ ul { margin: 0; padding: 0; list-style: none; }
    -------------------------------------------------------------------------- */
 
 @media (max-width: 52rem) {
-  .about__grid { grid-template-columns: 1fr; }
   .pubs > li { grid-template-columns: 1fr; gap: .4rem; }
   .pubs__when { padding-top: 0; }
 }
 
 @media (max-width: 34rem) {
   .hero__grid { grid-template-columns: 1fr; text-align: left; }
+  .edu > li { grid-template-columns: 1fr; gap: .2rem; }
+  .edu__when br { display: none; }
   .entry__summary { grid-template-columns: 1fr auto; }
   .entry__when { grid-column: 1; grid-row: 2; }
   .entry__marker { grid-row: 1 / span 2; }
