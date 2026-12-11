@@ -571,6 +571,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .entry__summary::-webkit-details-marker { display: none; }
 
+/* A card with nothing to expand (e.g. an incoming role): no pointer, no marker */
+.entry__summary--static { cursor: default; }
+/* keep the date in line with the cards that do have a marker; the empty
+   marker column still contributes its gap, so only its width is added */
+.entry__summary--static .entry__when { margin-right: 1.1rem; }
+
 .entry__role {
   font-family: var(--sans);
   font-size: var(--step-1);
