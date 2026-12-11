@@ -422,6 +422,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.55;
 }
 
+/* "Outside the lab" list: same ink and size as the paragraphs around it */
+.prose.about__lead { margin: 1em 0 .6em; }
+.bullets.about__list li { color: var(--text); font-size: var(--step-0); }
+
 /* Sub-headings inside a section (Education, Selected projects) */
 .subhead,
 .about__subtitle {
@@ -809,57 +813,41 @@ ul { margin: 0; padding: 0; list-style: none; }
    10. Awards
    -------------------------------------------------------------------------- */
 
-.awards {
-  max-width: 58rem;
-  border-left: 2px solid var(--rule);
-  padding-left: clamp(1.25rem, 3vw, 2rem);
-}
-
+/* Plain rows like the publications above: date | title | amount */
 .awards > li {
-  position: relative;
-  padding: 0 0 2rem;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  column-gap: 1.25rem;
+  align-items: baseline;
+  padding: 1rem 0;
 }
 
-.awards > li:last-child { padding-bottom: 0; }
-
-.awards > li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * clamp(1.25rem, 3vw, 2rem) - 6px);
-  top: .55rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent-line);
-  transition: background .2s var(--ease), border-color .2s var(--ease);
-}
-
-.awards > li:hover::before { background: var(--accent); border-color: var(--accent); }
+.awards > li + li { border-top: 1px solid var(--rule); }
 
 .awards__when {
+  grid-column: 1;
   font-variant-numeric: tabular-nums;
   font-size: var(--step--1);
   color: var(--faint);
-  display: block;
-  margin-bottom: .15rem;
 }
 
 .awards__title {
+  grid-column: 2;
   font-family: var(--sans);
   font-size: var(--step-1);
   font-weight: 500;
 }
 
 .awards__amount {
+  grid-column: 3;
   color: var(--accent-text);
   font-variant-numeric: tabular-nums;
   font-size: var(--step--1);
-  margin-left: .5rem;
   white-space: nowrap;
 }
 
 .awards__note {
+  grid-column: 2 / -1;
   color: var(--muted);
   font-size: calc(var(--step-0) * .95);
   margin-top: .15rem;
@@ -1061,6 +1049,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 52rem) {
   .pubs > li { grid-template-columns: 1fr; gap: .4rem; }
   .pubs__when { padding-top: 0; }
+  .awards > li { grid-template-columns: 1fr auto; row-gap: .2rem; }
+  .awards__when { grid-column: 1 / -1; }
+  .awards__title { grid-column: 1; }
+  .awards__amount { grid-column: 2; }
+  .awards__note { grid-column: 1 / -1; }
 }
 
 @media (max-width: 34rem) {
