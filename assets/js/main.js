@@ -272,11 +272,15 @@
 
   function lightbox() {
     var dialog = document.querySelector('.lightbox');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.gallery__link'));
-    if (!dialog || !links.length || typeof dialog.showModal !== 'function') return;
+    // Each group pages through its own photos with the arrow keys
+    var groups = ['.gallery__link', '.awards__photo'].map(function (sel) {
+      return Array.prototype.slice.call(document.querySelectorAll(sel));
+    }).filter(function (group) { return group.length; });
+    if (!dialog || !groups.length || typeof dialog.showModal !== 'function') return;
 
     var img = dialog.querySelector('.lightbox__img');
     var caption = dialog.querySelector('.lightbox__caption');
+    var links = groups[0];
     var current = 0;
 
     function show(i) {
@@ -284,16 +288,20 @@
       var link = links[current];
       var thumb = link.querySelector('img');
       var cap = link.parentElement.querySelector('figcaption');
+      var text = link.getAttribute('data-caption') || (cap ? cap.textContent : '');
       img.src = link.getAttribute('href');
       img.alt = thumb ? thumb.alt : '';
-      caption.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      caption.textContent = text.replace(/\s+/g, ' ').trim();
     }
 
-    links.forEach(function (link, i) {
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        show(i);
-        dialog.showModal();
+    groups.forEach(function (group) {
+      group.forEach(function (link, i) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          links = group;
+          show(i);
+          dialog.showModal();
+        });
       });
     });
 
