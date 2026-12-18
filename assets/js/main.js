@@ -273,7 +273,7 @@
   function lightbox() {
     var dialog = document.querySelector('.lightbox');
     // Each group pages through its own photos with the arrow keys
-    var groups = ['.gallery__link', '.awards__photo'].map(function (sel) {
+    var groups = ['.gallery__link', '.awards__photo', '.pubs__art'].map(function (sel) {
       return Array.prototype.slice.call(document.querySelectorAll(sel));
     }).filter(function (group) { return group.length; });
     if (!dialog || !groups.length || typeof dialog.showModal !== 'function') return;
