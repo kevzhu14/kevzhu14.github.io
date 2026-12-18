@@ -195,18 +195,26 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .nav::-webkit-scrollbar { display: none; }
 
+/* Links separated by faint slashes: About / Research / Publications */
 .nav ul {
   display: flex;
-  gap: .25rem;
   padding: 0 .25rem;
+}
+
+.nav li { display: flex; align-items: center; }
+
+.nav li + li::before {
+  content: "/" / "";  /* empty alt text: screen readers skip the slash */
+  color: var(--rule);
+  padding: 0 .1rem;
 }
 
 .nav a {
   display: block;
-  padding: .5rem .6rem;
+  padding: .5rem .4rem;
   font-size: var(--step-0);
   font-weight: 400;
-  color: var(--text);
+  color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
   transition: color .15s var(--ease);
@@ -215,7 +223,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .nav a:hover { color: var(--accent-text); }
 
 .nav a[aria-current="true"] {
-  color: var(--accent-text);
+  color: var(--text);
   font-weight: 500;
 }
 
@@ -1118,7 +1126,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .entries--logos .entry__when    { grid-column: 2; grid-row: 2; }
   .entries--logos .entry__marker  { grid-column: 3; grid-row: 1 / span 2; }
   .brand { font-size: var(--step-0); }
-  .nav a { padding: .5rem .45rem; letter-spacing: .02em; }
+  .nav a { padding: .5rem .3rem; letter-spacing: .02em; }
   .site-header__inner { gap: .75rem; }
 }
 
